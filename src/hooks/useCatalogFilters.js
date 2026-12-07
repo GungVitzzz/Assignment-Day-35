@@ -1,0 +1,52 @@
+import { useState } from "react";
+import { priceRange } from "@/data/filters";
+
+const itemsPerPage = 6;
+
+function getPriceBounds(products) {
+  if (products.length === 0) {
+    return [priceRange.min, priceRange.max];
+  }
+
+  const prices = products.map((product) => product.price);
+  return [Math.min(...prices), Math.max(...prices)];
+}
+
+function useCatalogFilters(products) {
+  const [currentPage, setCurrentPage] = useState(1);
+  const [rangeFilter, setRangeFilter] = useState(null);
+
+  const priceBounds = getPriceBounds(products);
+  const range =
+    rangeFilter?.products === products ? rangeFilter.range : priceBounds;
+
+  const updateRange = (nextRange) => {
+    setRangeFilter({ products, range: nextRange });
+    setCurrentPage(1);
+  };
+
+  const resetPage = () => setCurrentPage(1);
+
+  const filteredProducts = products.filter(
+    (item) => item.price >= range[0] && item.price <= range[1]
+  );
+  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+  const paginatedProducts = filteredProducts.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
+  return {
+    currentPage,
+    setCurrentPage,
+    range,
+    priceBounds,
+    updateRange,
+    filteredProducts,
+    totalPages,
+    paginatedProducts,
+    resetPage
+  };
+}
+
+export default useCatalogFilters;
