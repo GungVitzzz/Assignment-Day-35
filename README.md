@@ -1,92 +1,44 @@
-# Vivadium Marketplace
+# Marketplace Catalog Product
 
-Mini Project **Full Stack Web Development – React** (Case Study: Marketplace). Aplikasi marketplace frontend yang menggunakan [Fake Store API](https://fakestoreapi.com) untuk katalog produk dan data pengguna.
+Aplikasi katalog produk berbasis web yang dibuat dengan React dan Vite. Pengguna harus login terlebih dahulu untuk melihat daftar produk, yang bisa disaring berdasarkan kategori, merek, dan harga, lalu dibagi per halaman. Setiap produk punya halaman detail, dan ADMIN bisa menambah, memperbarui serta menghapus produk. ADMIN juga bisa membuka daftar dan detail user. Semua data diambil dari Fake Store API, dan aplikasi ini sudah di-deploy ke Netlify. Untuk username admin bisa dilihat pada file roles.js dan sesuaikan passwordnya dari fake store api
 
-- **Repository:** [GungVitzzz/Assignment-Day-30](https://github.com/GungVitzzz/Assignment-Day-30)
-- **Pengembang:** Muhamad Agung Al Avit
+## Demo
 
-## Fitur
-
-- Katalog produk dengan filter kategori dan rentang harga, serta pagination.
-- Detail produk dengan informasi harga, kategori, deskripsi, dan rating.
-- Form tambah dan ubah produk, serta hapus produk dengan konfirmasi.
-- Login menggunakan Fake Store API. Token disimpan di `sessionStorage`.
-- Halaman daftar dan detail pengguna dilindungi autentikasi; pengguna dapat logout.
-- Tampilan responsif, loading/error states, dan validasi respons API.
+https://marketplace-catalog-product.netlify.app
 
 ## Teknologi
 
-| Teknologi                        | Penggunaan                     |
-| -------------------------------- | ------------------------------ |
-| React 19                         | UI berbasis komponen dan state |
-| Vite 8                           | Development server dan build   |
-| Tailwind CSS 4                   | Styling                        |
-| React Router 7                   | Routing halaman                |
-| `@base-ui/react`                 | Primitive untuk komponen UI    |
-| `class-variance-authority`, `cn` | Variasi dan penggabungan class |
-| ESLint                           | Pemeriksaan kode               |
+- React
+- Vite
+- Tailwind CSS
+- shadcn/ui
+- React Router
 
-## Sumber Data API
+## Fitur
 
-Base URL: `https://fakestoreapi.com`
+- Login
+- Katalog produk dengan filter dan pagination
+- Detail produk
+- Daftar dan detail user (khusus admin)
 
-| Method   | Endpoint               | Penggunaan                 |
-| -------- | ---------------------- | -------------------------- |
-| `POST`   | `/auth/login`          | Login dan memperoleh token |
-| `GET`    | `/products`            | Memuat katalog produk      |
-| `GET`    | `/products/categories` | Memuat kategori filter     |
-| `GET`    | `/products/{id}`       | Memuat detail produk       |
-| `POST`   | `/products`            | Menambahkan produk         |
-| `PUT`    | `/products/{id}`       | Mengubah produk            |
-| `DELETE` | `/products/{id}`       | Menghapus produk           |
-| `GET`    | `/users`               | Memuat daftar pengguna     |
-| `GET`    | `/users/{id}`          | Memuat detail pengguna     |
+## Cara Menjalankan
 
-Request ke endpoint pengguna menyertakan token autentikasi sebagai Bearer token.
+1. Clone repository
+2. Masuk ke folder project dan install dependency
+3. Salin `.env.example` menjadi `.env`
+4. Jalankan development server
 
-## Struktur Proyek
+## Environment Variable
 
-```text
-public/asset/              Aset gambar dan ikon
-src/
-├── components/
-│   ├── auth/              ProtectedRoute
-│   ├── catalog/           Katalog, filter, form, kartu, dan pagination
-│   ├── layout/            Header, footer, dan container
-│   ├── ui/                Komponen UI
-│   └── users/             Grid pengguna
-├── context/               Context autentikasi
-├── data/                  Data dan konfigurasi tampilan
-├── hooks/                 Logika katalog, produk, dan pengguna
-├── lib/                   Validator dan helper
-├── pages/                 Halaman aplikasi
-├── App.jsx                Routing dan layout utama
-├── main.jsx               Entry point React
-└── index.css              Style global
-```
+| Nama                | Keterangan                                |
+| ------------------- | ----------------------------------------- |
+| `VITE_API_BASE_URL` | Base URL API (`https://fakestoreapi.com`) |
 
-## Menjalankan Aplikasi
+## Sumber Data
 
-**Prasyarat:** Node.js `^20.19.0` atau `>=22.12.0` dan npm.
+Data produk dan user berasal dari [Fake Store API](https://fakestoreapi.com).
 
-```bash
-git clone https://github.com/GungVitzzz/Assignment-Day-30.git
-cd Assignment-Day-30
-npm install
-npm run dev
-```
+## Link pengumpulan tugas
 
-Buka URL yang ditampilkan Vite, biasanya `http://localhost:5173`.
-
-| Perintah          | Fungsi                                    |
-| ----------------- | ----------------------------------------- |
-| `npm run dev`     | Menjalankan development server            |
-| `npm run lint`    | Memeriksa kode dengan ESLint              |
-| `npm run build`   | Membuat build production di `dist/`       |
-| `npm run preview` | Menjalankan build production secara lokal |
-
-## Catatan
-
-- Fake Store API adalah API latihan. Perubahan dari request `POST`, `PUT`, dan `DELETE` tidak disimpan permanen oleh server; katalog diperbarui di state aplikasi dan akan kembali ke data API setelah halaman dimuat ulang.
-- Filter harga berjalan di browser setelah produk dimuat; perubahan kategori memuat produk dari endpoint kategori API.
-- Commit chore: initial commit from marketplace layout, feat: add product detail page dan added: README.md file merupakan kata-kata commit dari saran AI
+- Github: https://github.com/GungVitzzz/Assignment-Day-35
+- Netlify: https://marketplace-catalog-product.netlify.app/
