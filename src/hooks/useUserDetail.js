@@ -9,7 +9,7 @@ function useUserDetail(id, token) {
     let ignore = false;
 
     fetchJson(
-      `https://fakestoreapi.com/users/${id}`,
+      `${import.meta.env.VITE_API_BASE_URL}/users/${id}`,
       { headers: { Authorization: `Bearer ${token}` } },
       "Failed to fetch user details."
     )

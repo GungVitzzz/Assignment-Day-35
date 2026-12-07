@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { fetchJson } from "@/lib/fetchJson";
 import { isUser } from "@/lib/isUser";
 
-const usersUrl = "https://fakestoreapi.com/users";
+const usersUrl = `${import.meta.env.VITE_API_BASE_URL}/users`;
 const usersPerPage = 6;
 
 function useUserList(token) {

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { fetchJson } from "@/lib/fetchJson";
 import { isProduct } from "@/lib/isProduct";
 
-const productsUrl = "https://fakestoreapi.com/products";
+const productsUrl = `${import.meta.env.VITE_API_BASE_URL}/products`;
 const categoriesUrl = `${productsUrl}/categories`;
 
 function getProductUrls(selectedCategories) {

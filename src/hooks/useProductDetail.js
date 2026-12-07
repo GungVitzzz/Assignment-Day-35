@@ -13,7 +13,7 @@ function useProductDetail(id) {
     let ignore = false;
 
     fetchJson(
-      `https://fakestoreapi.com/products/${id}`,
+      `${import.meta.env.VITE_API_BASE_URL}/products/${id}`,
       undefined,
       "Failed to fetch product data."
     )
